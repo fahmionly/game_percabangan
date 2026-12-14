@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Code Quest — Misi Percabangan Java</title>
+<style>
+:root{--ink:#18223b;--muted:#64708b;--paper:#f7f8ff;--purple:#7357e8;--cyan:#42c8d5;--yellow:#ffd166;--green:#25b88a;--red:#ef6678}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 10% 0%,#e7e2ff 0,transparent 32%),radial-gradient(circle at 95% 15%,#d8f8f5 0,transparent 30%),var(--paper);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);min-height:100vh}
+.wrap{max-width:1050px;margin:auto;padding:28px 18px 50px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.2px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--purple),#a18bff);display:grid;place-items:center;color:white;font-size:22px;box-shadow:0 8px 20px #7357e844}.pill{background:white;border:1px solid #e8e9f4;padding:9px 13px;border-radius:999px;color:var(--muted);font-size:13px;font-weight:700}
+.hero{background:linear-gradient(115deg,#252d55,#5140a7 65%,#7865dc);border-radius:28px;padding:30px;color:white;display:grid;grid-template-columns:1.35fr .65fr;gap:20px;overflow:hidden;position:relative;box-shadow:0 18px 45px #4b3e9b30}.hero:after{content:"";position:absolute;width:230px;height:230px;border:30px solid #ffffff12;border-radius:50%;right:8%;top:-100px}.eyebrow{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#c9c3ff;font-weight:900}.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.05;margin:10px 0}.hero p{color:#e0def7;max-width:570px;line-height:1.65;margin-bottom:20px}.mascot{font-size:110px;display:grid;place-items:center;filter:drop-shadow(0 12px 12px #15163b55);z-index:1}
+.panel{background:white;border:1px solid #eceefa;border-radius:22px;padding:22px;box-shadow:0 12px 32px #29345b0c}.setup{margin-top:18px;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:end}.field label{display:block;font-size:13px;font-weight:800;margin-bottom:8px}.field input{width:100%;padding:13px 14px;border:1.5px solid #e2e5f2;border-radius:13px;font:inherit;outline:none}.field input:focus{border-color:var(--purple);box-shadow:0 0 0 4px #7357e81a}
+button{border:0;border-radius:13px;padding:13px 18px;font:inherit;font-weight:850;cursor:pointer;transition:.18s transform,.18s filter}button:hover{transform:translateY(-2px);filter:brightness(1.04)}button:disabled{opacity:.45;cursor:not-allowed;transform:none}.primary{background:linear-gradient(135deg,var(--purple),#967cf6);color:white;box-shadow:0 8px 18px #7357e83b}.soft{background:#f0efff;color:#5d49c5}.danger{background:#fff0f2;color:#c54d60}
+.layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(250px,.75fr);gap:18px;margin-top:18px}.game-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.game-head h2,.side h2{font-size:18px;margin:0}.stats{display:flex;gap:8px;flex-wrap:wrap}.stat{background:#f6f7ff;padding:8px 11px;border-radius:11px;font-size:12px;font-weight:800;color:#59627d}.progress{height:9px;background:#eff0f8;border-radius:99px;overflow:hidden;margin:12px 0 20px}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--purple));transition:width .3s}
+.tag{display:inline-block;background:#eafaf7;color:#168d73;padding:6px 10px;border-radius:99px;font-size:11px;font-weight:900;letter-spacing:.8px}.question{font-size:20px;line-height:1.4;font-weight:850;margin:14px 0}.code{background:#18223b;color:#e9edff;border-radius:16px;padding:17px;overflow:auto;font:14px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap}.code .kw{color:#c5a7ff}.code .str{color:#9ee6ce}.code .num{color:#ffd479}.answers{display:grid;gap:10px;margin-top:17px}.answer{background:#fbfbff;border:1.5px solid #e7e9f4;text-align:left;color:var(--ink);display:flex;gap:11px;align-items:center}.answer .letter{width:29px;height:29px;border-radius:9px;background:#eeedff;color:#6652ce;display:grid;place-items:center;flex:none}.answer.correct{border-color:var(--green);background:#edfbf6}.answer.wrong{border-color:var(--red);background:#fff1f3}.feedback{margin-top:14px;padding:13px 15px;border-radius:13px;line-height:1.5;font-size:14px;display:none}.feedback.show{display:block}.feedback.good{background:#eafaf4;color:#16795f}.feedback.bad{background:#fff0f2;color:#ad4053}.nextrow{display:flex;justify-content:flex-end;margin-top:14px}
+.side{display:grid;gap:15px;align-content:start}.side .panel{padding:19px}.tip{color:var(--muted);font-size:13px;line-height:1.6}.mini-code{background:#f5f4ff;border-radius:12px;padding:12px;font:12px/1.7 ui-monospace,monospace;color:#5142a4;margin-top:10px}.leader{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #eff0f6;font-size:13px}.leader:last-child{border:0}.rank{color:var(--purple);font-weight:900;margin-right:8px}.hidden{display:none!important}.result{text-align:center;padding:28px}.result .trophy{font-size:70px}.result h2{font-size:30px;margin:8px 0}.result p{color:var(--muted);line-height:1.6}.result-score{font-size:48px;font-weight:950;color:var(--purple);margin:8px}
+footer{text-align:center;color:#9299ad;font-size:12px;margin-top:24px}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding:24px}.mascot{display:none}.layout{grid-template-columns:1fr}.setup{grid-template-columns:1fr}.setup button{width:100%}.top{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div class="brand"><div class="logo">⌘</div> CODE QUEST <span style="color:var(--purple)">/ JAVA</span></div><div class="pill">🎮 Belajar sambil bermain</div></div>
+  <section class="hero">
+    <div><div class="eyebrow">LEVEL 01 · LOGIKA PEMROGRAMAN</div><h1>Misi Percabangan<br>IF · ELSE IF · ELSE</h1><p>Bantu robot Byte mengambil keputusan yang tepat! Baca kondisi, pilih output program, dan kumpulkan poin untuk menjadi Java Logic Master.</p><span class="pill" style="background:#ffffff20;color:white;border-color:#ffffff30">⚡ 8 tantangan · Skor tersimpan di perangkat</span></div>
+    <div class="mascot" aria-label="Robot">🤖</div>
+  </section>
+  <section class="panel setup">
+    <div class="field"><label for="player">Nama pemain</label><input id="player" maxlength="22" placeholder="Masukkan nama kamu..." autocomplete="off"></div>
+    <button class="primary" id="startBtn">Mulai Misi 🚀</button>
+  </section>
+  <div class="layout">
+    <main class="panel" id="gamePanel">
+      <div class="game-head"><h2>🧩 Tantangan Kode</h2><div class="stats"><span class="stat" id="qStat">Soal 0/8</span><span class="stat" id="scoreStat">⭐ 0 poin</span></div></div>
+      <div class="progress"><div class="bar" id="progress"></div></div>
+      <div id="intro" style="padding:28px 8px;text-align:center"><div style="font-size:54px">🕹️</div><h2>Siap menguji logikamu?</h2><p class="tip">Masukkan nama, lalu tekan tombol Mulai Misi. Setiap jawaban benar bernilai 10 poin.</p></div>
+      <div id="quiz" class="hidden">
+        <span class="tag" id="topic">KONSEP IF ELSE</span>
+        <div class="question" id="question"></div>
+        <pre class="code" id="code"></pre>
+        <div class="answers" id="answers"></div>
+        <div class="feedback" id="feedback"></div>
+        <div class="nextrow"><button class="primary" id="nextBtn" disabled>Soal berikutnya →</button></div>
+      </div>
+      <div id="result" class="result hidden"><div class="trophy">🏆</div><h2>Misi selesai!</h2><p id="resultName"></p><div class="result-score" id="finalScore">0</div><p id="resultMessage"></p><button class="primary" id="retryBtn">Main lagi ↻</button></div>
+    </main>
+    <aside class="side">
+      <section class="panel"><h2>💡 Ingat konsepnya</h2><p class="tip">Program memeriksa kondisi dari atas ke bawah. Blok pertama yang kondisinya <b>true</b> akan dijalankan. Jika tidak ada yang cocok, bagian <b>else</b> dijalankan.</p><div class="mini-code"><span style="color:#7357e8">if</span> (kondisi1) {<br>&nbsp;&nbsp;// aksi 1<br>} <span style="color:#7357e8">else if</span> (kondisi2) {<br>&nbsp;&nbsp;// aksi 2<br>} <span style="color:#7357e8">else</span> {<br>&nbsp;&nbsp;// aksi lainnya<br>}</div></section>
+      <section class="panel"><h2>🏅 Papan Skor</h2><p class="tip">Lima skor tertinggi pada perangkat ini.</p><div id="leaderboard"><p class="tip">Belum ada skor. Jadilah yang pertama!</p></div><button class="soft" id="clearScores" style="width:100%;margin-top:12px;font-size:12px">Hapus papan skor</button></section>
+      <section class="panel"><h2>🎯 Misi kamu</h2><p class="tip">1. Pahami kondisi.<br>2. Telusuri urutan if–else if–else.<br>3. Pilih output yang benar.<br>4. Raih skor tertinggi!</p></section>
+    </aside>
+  </div>
+  <footer>CODE QUEST · Media pembelajaran Pemrograman Dasar · Skor disimpan lokal di browser (localStorage).</footer>
+</div>
+<script>
+const questions = [
+ {topic:"DASAR IF",q:"Apa output program berikut jika nilai = 85?",code:'int nilai = 85;\\nif (nilai >= 75) {\\n    System.out.println("Lulus");\\n} else {\\n    System.out.println("Belum lulus");\\n}',opts:["Lulus","Belum lulus","85","Tidak ada output"],a:0,why:"85 lebih besar atau sama dengan 75, sehingga kondisi if bernilai true dan mencetak Lulus."},
+ {topic:"IF–ELSE",q:"Jika umur = 15, teks apa yang dicetak?",code:'int umur = 15;\\nif (umur >= 17) {\\n    System.out.println("Boleh membuat KTP");\\n} else {\\n    System.out.println("Belum cukup umur");\\n}',opts:["Boleh membuat KTP","Belum cukup umur","15","Program error"],a:1,why:"Umur 15 tidak memenuhi syarat umur >= 17, maka blok else dijalankan."},
+ {topic:"ELSE IF",q:"Nilai siswa adalah 78. Apa hasil kategori?",code:'int nilai = 78;\\nif (nilai >= 90) {\\n    System.out.println("A");\\n} else if (nilai >= 75) {\\n    System.out.println("B");\\n} else {\\n    System.out.println("C");\\n}',opts:["A","B","C","Tidak ada output"],a:1,why:"Kondisi pertama salah. Kondisi kedua (78 >= 75) benar, jadi hasilnya B."},
+ {topic:"URUTAN KONDISI",q:"Apa output jika suhu = 32?",code:'int suhu = 32;\\nif (suhu > 35) {\\n    System.out.println("Panas");\\n} else if (suhu >= 25) {\\n    System.out.println("Hangat");\\n} else {\\n    System.out.println("Dingin");\\n}',opts:["Panas","Hangat","Dingin","Tidak ada output"],a:1,why:"32 tidak lebih dari 35, tetapi memenuhi suhu >= 25. Maka output Hangat."},
+ {topic:"OPERATOR LOGIKA",q:"Kapan pesan 'Akses diterima' ditampilkan?",code:'int umur = 19;\\nboolean punyaKartu = true;\\nif (umur >= 17 && punyaKartu) {\\n    System.out.println("Akses diterima");\\n} else {\\n    System.out.println("Akses ditolak");\\n}',opts:["Selalu ditampilkan","Saat umur >= 17 dan punyaKartu true","Saat salah satu kondisi false","Tidak pernah"],a:1,why:"Operator && berarti kedua kondisi harus true. Umur 19 dan punyaKartu true, sehingga akses diterima."},
+ {topic:"MEMBACA KODE",q:"Apa output jika angka = 0?",code:'int angka = 0;\\nif (angka > 0) {\\n    System.out.println("Positif");\\n} else if (angka < 0) {\\n    System.out.println("Negatif");\\n} else {\\n    System.out.println("Nol");\\n}',opts:["Positif","Negatif","Nol","Error"],a:2,why:"Angka 0 tidak lebih besar dan tidak lebih kecil dari 0. Karena itu blok else dijalankan."},
+ {topic:"ANALISIS KONDISI",q:"Jika totalBelanja = 150000, diskon berapa yang diperoleh?",code:'int totalBelanja = 150000;\\nif (totalBelanja >= 200000) {\\n    System.out.println("Diskon 20%");\\n} else if (totalBelanja >= 100000) {\\n    System.out.println("Diskon 10%");\\n} else {\\n    System.out.println("Tanpa diskon");\\n}',opts:["Diskon 20%","Diskon 10%","Tanpa diskon","Program tidak berjalan"],a:1,why:"150.000 belum mencapai 200.000, tetapi sudah >= 100.000, sehingga mendapat diskon 10%."},
+ {topic:"TANTANGAN AKHIR",q:"Apa yang terjadi jika skor = 55 pada kode berikut?",code:'int skor = 55;\\nif (skor >= 85) {\\n    System.out.println("Hebat");\\n} else if (skor >= 70) {\\n    System.out.println("Bagus");\\n} else if (skor >= 50) {\\n    System.out.println("Cukup");\\n} else {\\n    System.out.println("Belajar lagi");\\n}',opts:["Hebat","Bagus","Cukup","Belajar lagi"],a:2,why:"55 tidak memenuhi 85 atau 70, tetapi memenuhi skor >= 50. Output-nya Cukup."}
+];
+let index=0,score=0,answered=false,player="";
+const $=id=>document.getElementById(id);
+function getScores(){try{return JSON.parse(localStorage.getItem("codeQuestScores")||"[]")}catch(e){return[]}}
+function saveScore(){let list=getScores();list.push({name:player,score:score,date:new Date().toLocaleDateString("id-ID")});list.sort((a,b)=>b.score-a.score);localStorage.setItem("codeQuestScores",JSON.stringify(list.slice(0,30)));renderBoard()}
+function renderBoard(){let list=getScores().slice(0,5);$("leaderboard").innerHTML=list.length?list.map((x,i)=>`<div class="leader"><span><b class="rank">#${i+1}</b>${escapeHtml(x.name)} <small style="color:#9aa1b3">· ${x.date}</small></span><b>${x.score} ⭐</b></div>`).join(""):'<p class="tip">Belum ada skor. Jadilah yang pertama!</p>'}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function start(){player=$("player").value.trim();if(!player){$("player").focus();$("player").placeholder="Isi nama terlebih dahulu!";return}index=0;score=0;$("intro").classList.add("hidden");$("result").classList.add("hidden");$("quiz").classList.remove("hidden");showQuestion()}
+function showQuestion(){answered=false;let q=questions[index];$("qStat").textContent=`Soal ${index+1}/${questions.length}`;$("scoreStat").textContent=`⭐ ${score} poin`;$("progress").style.width=`${index/questions.length*100}%`;$("topic").textContent=q.topic;$("question").textContent=q.q;$("code").textContent=q.code.replace(/\\n/g,"\n");$("feedback").className="feedback";$("feedback").textContent="";$("nextBtn").disabled=true;$("nextBtn").textContent=index===questions.length-1?"Lihat hasil 🏆":"Soal berikutnya →";$("answers").innerHTML="";q.opts.forEach((opt,i)=>{let b=document.createElement("button");b.className="answer";b.innerHTML=`<span class="letter">${"ABCD"[i]}</span><span>${escapeHtml(opt)}</span>`;b.onclick=()=>choose(i,b);$("answers").appendChild(b)})}
+function choose(choice,button){if(answered)return;answered=true;let q=questions[index],buttons=[...$("answers").children];buttons.forEach((b,i)=>{b.disabled=true;if(i===q.a)b.classList.add("correct")});let fb=$("feedback");if(choice===q.a){score+=10;fb.className="feedback show good";fb.innerHTML="✅ <b>Tepat sekali!</b> +10 poin. "+q.why}else{button.classList.add("wrong");fb.className="feedback show bad";fb.innerHTML="💡 <b>Belum tepat.</b> "+q.why}$("scoreStat").textContent=`⭐ ${score} poin`;$("nextBtn").disabled=false}
+function next(){if(!answered)return;index++;if(index<questions.length)showQuestion();else finish()}
+function finish(){$("quiz").classList.add("hidden");$("result").classList.remove("hidden");$("progress").style.width="100%";$("finalScore").textContent=score+" / 80";$("resultName").textContent=`Hebat, ${player}! Kamu telah menyelesaikan seluruh tantangan.`;$("resultMessage").textContent=score>=70?"Luar biasa! Kamu sudah sangat memahami alur percabangan.":score>=50?"Bagus! Terus berlatih membaca kondisi dari atas ke bawah.":"Tetap semangat! Pelajari kembali contoh if, else if, dan else, lalu coba lagi.";saveScore()}
+$("startBtn").onclick=start;$("player").addEventListener("keydown",e=>{if(e.key==="Enter")start()});$("nextBtn").onclick=next;$("retryBtn").onclick=()=>{ $("result").classList.add("hidden");$("quiz").classList.add("hidden");$("intro").classList.remove("hidden");$("progress").style.width="0%";$("qStat").textContent="Soal 0/8";$("scoreStat").textContent="⭐ 0 poin";};$("clearScores").onclick=()=>{if(confirm("Yakin ingin menghapus semua skor yang tersimpan di browser ini?")){localStorage.removeItem("codeQuestScores");renderBoard()}};renderBoard();
+</script>
+</body>
+</html>
